@@ -1,0 +1,40 @@
+{
+  "sandbox": {
+    "allowed_path": ".",
+    "max_memory_mb": 100,
+    "max_cpu_percent": 50,
+    "enable_file_monitoring": true,
+    "log_file": null,
+    "seccomp_strict": true,
+    "drop_capabilities": true,
+    "use_namespaces": true
+  },
+  "file_monitor": {
+    "recursive": true,
+    "hash_algorithm": "sha256",
+    "check_intervals_seconds": 60,
+    "max_file_size_mb": 100,
+    "exclude_patterns": [
+      "*.tmp",
+      "*.log",
+      ".git/*",
+      "node_modules/*",
+      "__pycache__/*"
+    ]
+  },
+  "security": {
+    "no_new_privs": true,
+    "private_tmp": true,
+    "read_only_paths": [
+      "/usr",
+      "/lib",
+      "/lib64",
+      "/bin",
+      "/sbin"
+    ],
+    "writeable_paths": [
+      "/tmp",
+      "/var/tmp"
+    ]
+  }
+}
